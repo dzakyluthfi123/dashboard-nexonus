@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - NEXONUS Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./output.css" />
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <div class="min-h-screen lg:flex">
+    <aside class="hidden w-72 flex-col bg-slate-950 text-white lg:flex">
+      <div class="border-b border-white/10 px-6 py-7">
+        <div class="rounded-3xl border border-white/10 bg-white/5 px-5 py-6">
+          <h1 class="text-3xl font-extrabold tracking-[0.22em] text-white">NEXONUS</h1>
+          <p class="mt-2 text-xs uppercase tracking-[0.2em] text-slate-300">Teknologi Digital</p>
+          <div class="mt-5 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <div class="mt-4">
+            <p class="text-sm font-semibold text-white">Projects</p>
+            <p class="text-xs text-slate-400">Management System</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 px-4 py-6">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          Main Navigation
+        </p>
+
+        <nav class="mt-4 space-y-2">
+          <a href="./index.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>🏠</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="./leads.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>📥</span>
+            <span>Lead Masuk</span>
+          </a>
+
+          <a href="./clients.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>👥</span>
+            <span>Clients</span>
+          </a>
+
+          <a href="./projects.html" class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold shadow-lg shadow-cyan-900/20">
+            <span>🗂️</span>
+            <span>Projects</span>
+          </a>
+
+          <a href="./invoices.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>🧾</span>
+            <span>Invoices</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>📊</span>
+            <span>Reports</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="mt-8">
+          <p class="px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            Summary
+          </p>
+
+          <div class="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
+            <p class="text-xs text-slate-400">Project Aktif</p>
+            <h3 class="mt-2 text-3xl font-extrabold text-white">12</h3>
+            <p class="mt-2 text-xs font-semibold text-emerald-400">4 deadline minggu ini</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur">
+        <div class="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Projects</h2>
+            <p class="text-sm text-slate-500">Pantau semua project client, deadline, dan progres pengerjaan</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+              Export
+            </button>
+            <button class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
+              + Buat Project
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 sm:px-6 lg:px-8">
+        <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
+            <p class="text-sm font-medium text-slate-500">Total Project</p>
+            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">24</h3>
+            <p class="mt-2 text-xs font-semibold text-blue-600">Semua histori project</p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
+            <p class="text-sm font-medium text-slate-500">Project Aktif</p>
+            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">12</h3>
+            <p class="mt-2 text-xs font-semibold text-emerald-600">Sedang berjalan</p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
+            <p class="text-sm font-medium text-slate-500">Butuh Revisi</p>
+            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">3</h3>
+            <p class="mt-2 text-xs font-semibold text-amber-600">Perlu perhatian</p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
+            <p class="text-sm font-medium text-slate-500">Deadline Dekat</p>
+            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">4</h3>
+            <p class="mt-2 text-xs font-semibold text-rose-600">Minggu ini</p>
+          </div>
+        </section>
+
+        <section class="mt-6 rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
+          <div class="grid gap-4 lg:grid-cols-4">
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">Cari Project</label>
+              <input
+                type="text"
+                placeholder="Nama project, client..."
+                class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400"
+              />
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option>Semua Status</option>
+                <option>Planning</option>
+                <option>On Progress</option>
+                <option>Revisi</option>
+                <option>Done</option>
+                <option>Maintenance</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">Prioritas</label>
+              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option>Semua Prioritas</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+
+            <div class="flex items-end">
+              <button class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+                Terapkan Filter
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-6 grid gap-6 xl:grid-cols-3">
+          <div class="xl:col-span-2 rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
+            <div class="mb-5 flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Daftar Project</h3>
+                <p class="text-sm text-slate-500">Semua project yang sedang berjalan dan histori project</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead>
+                  <tr class="border-b border-slate-200 text-left">
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Project</th>
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Client</th>
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Deadline</th>
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Status</th>
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Progress</th>
+                    <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-4">
+                      <div class="font-semibold text-slate-900">Website Company Profile</div>
+                      <div class="text-sm text-slate-500">PRJ-001 • High Priority</div>
+                    </td>
+                    <td class="py-4 text-sm text-slate-700">PT Sinar Logistik</td>
+                    <td class="py-4 text-sm text-slate-700">28 Mar 2026</td>
+                    <td class="py-4">
+                      <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">On Progress</span>
+                    </td>
+                    <td class="py-4">
+                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
+                        <div class="h-2.5 w-[70%] rounded-full bg-amber-500"></div>
+                      </div>
+                      <span class="mt-1 block text-xs text-slate-500">70%</span>
+                    </td>
+                    <td class="py-4">
+                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-4">
+                      <div class="font-semibold text-slate-900">Landing Page Promo</div>
+                      <div class="text-sm text-slate-500">PRJ-002 • Medium Priority</div>
+                    </td>
+                    <td class="py-4 text-sm text-slate-700">CV Media Kreatif</td>
+                    <td class="py-4 text-sm text-slate-700">02 Apr 2026</td>
+                    <td class="py-4">
+                      <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">Revisi</span>
+                    </td>
+                    <td class="py-4">
+                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
+                        <div class="h-2.5 w-[85%] rounded-full bg-sky-500"></div>
+                      </div>
+                      <span class="mt-1 block text-xs text-slate-500">85%</span>
+                    </td>
+                    <td class="py-4">
+                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-4">
+                      <div class="font-semibold text-slate-900">Web App Internal</div>
+                      <div class="text-sm text-slate-500">PRJ-003 • High Priority</div>
+                    </td>
+                    <td class="py-4 text-sm text-slate-700">PT Global Industri</td>
+                    <td class="py-4 text-sm text-slate-700">10 Apr 2026</td>
+                    <td class="py-4">
+                      <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">Planning</span>
+                    </td>
+                    <td class="py-4">
+                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
+                        <div class="h-2.5 w-[22%] rounded-full bg-blue-500"></div>
+                      </div>
+                      <span class="mt-1 block text-xs text-slate-500">22%</span>
+                    </td>
+                    <td class="py-4">
+                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-4">
+                      <div class="font-semibold text-slate-900">Maintenance Website</div>
+                      <div class="text-sm text-slate-500">PRJ-004 • Low Priority</div>
+                    </td>
+                    <td class="py-4 text-sm text-slate-700">UD Prima Teknik</td>
+                    <td class="py-4 text-sm text-slate-700">19 Mar 2026</td>
+                    <td class="py-4">
+                      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Maintenance</span>
+                    </td>
+                    <td class="py-4">
+                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
+                        <div class="h-2.5 w-[92%] rounded-full bg-emerald-500"></div>
+                      </div>
+                      <span class="mt-1 block text-xs text-slate-500">92%</span>
+                    </td>
+                    <td class="py-4">
+                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
+              <h3 class="text-lg font-bold text-slate-900">Deadline Terdekat</h3>
+              <p class="mt-1 text-sm text-slate-500">Project yang perlu diprioritaskan</p>
+
+              <div class="mt-5 space-y-4">
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-semibold text-slate-900">Website Company Profile</p>
+                  <p class="mt-1 text-sm text-slate-500">PT Sinar Logistik • 28 Mar 2026</p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-semibold text-slate-900">Landing Page Promo</p>
+                  <p class="mt-1 text-sm text-slate-500">CV Media Kreatif • 02 Apr 2026</p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-semibold text-slate-900">Web App Internal</p>
+                  <p class="mt-1 text-sm text-slate-500">PT Global Industri • 10 Apr 2026</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
+              <h3 class="text-lg font-bold text-slate-900">Status Ringkasan</h3>
+              <p class="mt-1 text-sm text-slate-500">Distribusi status project saat ini</p>
+
+              <div class="mt-5 space-y-4">
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-700">Planning</span>
+                    <span class="text-slate-500">2</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[20%] rounded-full bg-blue-500"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-700">On Progress</span>
+                    <span class="text-slate-500">5</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[50%] rounded-full bg-amber-500"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-700">Revisi</span>
+                    <span class="text-slate-500">3</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[30%] rounded-full bg-sky-500"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="mb-2 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-700">Maintenance</span>
+                    <span class="text-slate-500">2</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[20%] rounded-full bg-emerald-500"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
+              <h3 class="text-lg font-bold text-slate-900">Quick Access</h3>
+              <p class="mt-1 text-sm text-slate-500">Aksi cepat project management</p>
+
+              <div class="mt-5 grid gap-3">
+                <button class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
+                  + Buat Project
+                </button>
+                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  Assign Deadline
+                </button>
+                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  Update Progress
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
