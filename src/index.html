@@ -34,7 +34,7 @@
         </p>
 
         <nav class="mt-4 space-y-2">
-          <a href="#" class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold shadow-lg shadow-cyan-900/20">
+          <a href="index.html" class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold shadow-lg shadow-cyan-900/20">
             <span>🏠</span>
             <span>Dashboard</span>
           </a>
@@ -64,12 +64,12 @@
             <span>Revisions</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./reports.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>📊</span>
             <span>Reports</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./settings.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>⚙️</span>
             <span>Settings</span>
           </a>
@@ -109,21 +109,42 @@
               />
             </div>
 
-            <button class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
+            <a
+              href="tambah-lead.html"
+              class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+            >
               + Tambah Lead
-            </button>
+            </a>
 
             <button class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-600">
               🔔
             </button>
 
-            <div class="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-sm">
-              <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white">
-                N
-              </div>
-              <div class="hidden sm:block">
-                <p class="text-sm font-semibold text-slate-900">Nexonus Admin</p>
-                <p class="text-xs text-slate-500">Administrator</p>
+            <div class="relative">
+              <button onclick="toggleMenu()" class="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-sm">
+            
+                <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white">
+                  N
+                </div>
+            
+                <div class="hidden sm:block text-left">
+                  <p class="text-sm font-semibold text-slate-900">Nexonus Admin</p>
+                  <p class="text-xs text-slate-500">Administrator</p>
+                </div>
+            
+              </button>
+            
+              <!-- Dropdown -->
+              <div id="userMenu" class="hidden absolute right-0 mt-2 w-44 rounded-xl border border-slate-200 bg-white shadow-lg">
+            
+                <a href="settings.html" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                  ⚙️ Settings
+                </a>
+            
+                <button onclick="logoutUser()" class="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-slate-50">
+                  🚪 Logout
+                </button>
+            
               </div>
             </div>
           </div>
@@ -147,9 +168,12 @@
               </p>
 
               <div class="mt-6 flex flex-wrap gap-3">
-                <button class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">
+                <a
+                  href="tambah-project.html"
+                  class="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+                >
                   + Buat Project
-                </button>
+                </a>
                 <button class="rounded-full border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                   Lihat Aktivitas
                 </button>
@@ -159,11 +183,11 @@
             <div class="grid gap-3">
               <div class="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur">
                 <p class="text-sm text-slate-200">Lead Hari Ini</p>
-                <h3 class="mt-2 text-3xl font-extrabold">06</h3>
+                <h3 id="heroLeadCount" class="mt-2 text-3xl font-extrabold">0</h3>
               </div>
               <div class="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur">
                 <p class="text-sm text-slate-200">Project Aktif</p>
-                <h3 class="mt-2 text-3xl font-extrabold">12</h3>
+                <h3 id="heroProjectCount" class="mt-2 text-3xl font-extrabold">0</h3>
               </div>
               <div class="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur">
                 <p class="text-sm text-slate-200">Invoice Pending</p>
@@ -179,10 +203,10 @@
             <div class="flex items-start justify-between">
               <div>
                 <p class="text-sm font-medium text-slate-500">Lead Baru</p>
-                <h3 class="mt-2 text-3xl font-extrabold text-slate-900">18</h3>
-                <p class="mt-2 text-xs font-semibold text-emerald-600">+12% minggu ini</p>
+                <h3 id="statsLeadCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
+                <p class="mt-2 text-xs font-semibold text-emerald-600">Data mengikuti lead tersimpan</p>
               </div>
-              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-blue-600 text-xl">👤</div>
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-xl text-blue-600">👤</div>
             </div>
           </div>
 
@@ -193,7 +217,7 @@
                 <h3 class="mt-2 text-3xl font-extrabold text-slate-900">34</h3>
                 <p class="mt-2 text-xs font-semibold text-emerald-600">+5 client baru</p>
               </div>
-              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 text-xl">👥</div>
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-xl text-emerald-600">👥</div>
             </div>
           </div>
 
@@ -201,10 +225,10 @@
             <div class="flex items-start justify-between">
               <div>
                 <p class="text-sm font-medium text-slate-500">Project Aktif</p>
-                <h3 class="mt-2 text-3xl font-extrabold text-slate-900">12</h3>
-                <p class="mt-2 text-xs font-semibold text-amber-600">4 deadline dekat</p>
+                <h3 id="statsProjectCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
+                <p class="mt-2 text-xs font-semibold text-amber-600">Data mengikuti project tersimpan</p>
               </div>
-              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 text-xl">🗂️</div>
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-xl text-amber-600">🗂️</div>
             </div>
           </div>
 
@@ -215,7 +239,7 @@
                 <h3 class="mt-2 text-3xl font-extrabold text-slate-900">7</h3>
                 <p class="mt-2 text-xs font-semibold text-rose-600">Perlu ditagih</p>
               </div>
-              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-50 text-rose-600 text-xl">🧾</div>
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-50 text-xl text-rose-600">🧾</div>
             </div>
           </div>
         </section>
@@ -229,9 +253,12 @@
                   <h3 class="text-lg font-bold text-slate-900">Project Aktif</h3>
                   <p class="text-sm text-slate-500">Daftar project yang sedang dikerjakan</p>
                 </div>
-                <button class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                  Lihat Semua
-                </button>
+                <a
+                  href="tambah-project.html"
+                  class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  + Tambah Project
+                </a>
               </div>
 
               <div class="overflow-x-auto">
@@ -245,79 +272,7 @@
                       <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Progress</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-slate-100">
-                    <tr>
-                      <td class="py-4">
-                        <div class="font-semibold text-slate-900">Website Company Profile</div>
-                        <div class="text-sm text-slate-500">PRJ-001</div>
-                      </td>
-                      <td class="py-4 text-sm text-slate-700">PT Sinar Logistik</td>
-                      <td class="py-4 text-sm text-slate-700">28 Mar 2026</td>
-                      <td class="py-4">
-                        <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">On Progress</span>
-                      </td>
-                      <td class="py-4">
-                        <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                          <div class="h-2.5 w-[70%] rounded-full bg-amber-500"></div>
-                        </div>
-                        <span class="mt-1 block text-xs text-slate-500">70%</span>
-                      </td>
-                    </tr>
-
-                    <tr>
-                      <td class="py-4">
-                        <div class="font-semibold text-slate-900">Landing Page Promo</div>
-                        <div class="text-sm text-slate-500">PRJ-002</div>
-                      </td>
-                      <td class="py-4 text-sm text-slate-700">CV Media Kreatif</td>
-                      <td class="py-4 text-sm text-slate-700">02 Apr 2026</td>
-                      <td class="py-4">
-                        <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">Revisi</span>
-                      </td>
-                      <td class="py-4">
-                        <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                          <div class="h-2.5 w-[85%] rounded-full bg-sky-500"></div>
-                        </div>
-                        <span class="mt-1 block text-xs text-slate-500">85%</span>
-                      </td>
-                    </tr>
-
-                    <tr>
-                      <td class="py-4">
-                        <div class="font-semibold text-slate-900">Web App Internal</div>
-                        <div class="text-sm text-slate-500">PRJ-003</div>
-                      </td>
-                      <td class="py-4 text-sm text-slate-700">PT Global Industri</td>
-                      <td class="py-4 text-sm text-slate-700">10 Apr 2026</td>
-                      <td class="py-4">
-                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">Planning</span>
-                      </td>
-                      <td class="py-4">
-                        <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                          <div class="h-2.5 w-[22%] rounded-full bg-blue-500"></div>
-                        </div>
-                        <span class="mt-1 block text-xs text-slate-500">22%</span>
-                      </td>
-                    </tr>
-
-                    <tr>
-                      <td class="py-4">
-                        <div class="font-semibold text-slate-900">Maintenance Website</div>
-                        <div class="text-sm text-slate-500">PRJ-004</div>
-                      </td>
-                      <td class="py-4 text-sm text-slate-700">UD Prima Teknik</td>
-                      <td class="py-4 text-sm text-slate-700">19 Mar 2026</td>
-                      <td class="py-4">
-                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Maintenance</span>
-                      </td>
-                      <td class="py-4">
-                        <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                          <div class="h-2.5 w-[92%] rounded-full bg-emerald-500"></div>
-                        </div>
-                        <span class="mt-1 block text-xs text-slate-500">92%</span>
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="projectTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
             </div>
@@ -328,9 +283,12 @@
                   <h3 class="text-lg font-bold text-slate-900">Lead Terbaru</h3>
                   <p class="text-sm text-slate-500">Calon client terbaru yang perlu di-follow up</p>
                 </div>
-                <button class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <a
+                  href="leads.html"
+                  class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
                   Kelola Lead
-                </button>
+                </a>
               </div>
 
               <div class="overflow-x-auto">
@@ -344,29 +302,7 @@
                       <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Status</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-slate-100">
-                    <tr>
-                      <td class="py-4 font-semibold">Ahmad Fauzi</td>
-                      <td class="py-4 text-sm text-slate-700">PT Sinar Logistik</td>
-                      <td class="py-4 text-sm text-slate-700">Company Profile</td>
-                      <td class="py-4 text-sm text-slate-700">WhatsApp</td>
-                      <td class="py-4"><span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">New</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-4 font-semibold">Dewi Lestari</td>
-                      <td class="py-4 text-sm text-slate-700">CV Kreatif Media</td>
-                      <td class="py-4 text-sm text-slate-700">Landing Page</td>
-                      <td class="py-4 text-sm text-slate-700">Instagram</td>
-                      <td class="py-4"><span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">Negotiation</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-4 font-semibold">Rizal Maulana</td>
-                      <td class="py-4 text-sm text-slate-700">PT Global Industri</td>
-                      <td class="py-4 text-sm text-slate-700">Web Development</td>
-                      <td class="py-4 text-sm text-slate-700">Referral</td>
-                      <td class="py-4"><span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Deal</span></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="leadTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
             </div>
@@ -467,18 +403,30 @@
               <p class="mt-1 text-sm text-slate-500">Aksi cepat untuk pekerjaan harian</p>
 
               <div class="mt-5 grid gap-3">
-                <button class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
+                <a
+                  href="tambah-lead.html"
+                  class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white"
+                >
                   + Tambah Lead
-                </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                </a>
+                <a
+                  href="tambah-project.html"
+                  class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
                   Buat Project
-                </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                </a>
+                <a
+                  href="tambah-invoice.html"
+                  class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
                   Buat Invoice
-                </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                </a>
+                <a
+                  href="tambah-client.html"
+                  class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
                   Tambah Client
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -486,5 +434,223 @@
       </main>
     </div>
   </div>
+
+  <script>
+    const defaultProjects = [
+      {
+        nama: "Website Company Profile",
+        kode: "PRJ-001",
+        client: "PT Sinar Logistik",
+        deadline: "2026-03-28",
+        status: "On Progress",
+        progress: 70
+      },
+      {
+        nama: "Landing Page Promo",
+        kode: "PRJ-002",
+        client: "CV Media Kreatif",
+        deadline: "2026-04-02",
+        status: "Revisi",
+        progress: 85
+      },
+      {
+        nama: "Web App Internal",
+        kode: "PRJ-003",
+        client: "PT Global Industri",
+        deadline: "2026-04-10",
+        status: "Planning",
+        progress: 22
+      },
+      {
+        nama: "Maintenance Website",
+        kode: "PRJ-004",
+        client: "UD Prima Teknik",
+        deadline: "2026-03-19",
+        status: "Maintenance",
+        progress: 92
+      }
+    ];
+
+    const defaultLeads = [
+      {
+        nama: "Ahmad Fauzi",
+        email: "ahmad@email.com",
+        perusahaan: "PT Sinar Logistik",
+        layanan: "Company Profile",
+        sumber: "WhatsApp",
+        budget: "Rp 5 - 8jt",
+        status: "New"
+      },
+      {
+        nama: "Dewi Lestari",
+        email: "dewi@email.com",
+        perusahaan: "CV Kreatif Media",
+        layanan: "Landing Page",
+        sumber: "Instagram",
+        budget: "Rp 3 - 5jt",
+        status: "Negotiation"
+      },
+      {
+        nama: "Rizal Maulana",
+        email: "rizal@email.com",
+        perusahaan: "PT Global Industri",
+        layanan: "Web Development",
+        sumber: "Referral",
+        budget: "Rp 15 - 25jt",
+        status: "Deal"
+      }
+    ];
+
+    function getStoredProjects() {
+      const savedProjects = JSON.parse(localStorage.getItem("projects"));
+      if (Array.isArray(savedProjects) && savedProjects.length > 0) {
+        return savedProjects;
+      }
+      localStorage.setItem("projects", JSON.stringify(defaultProjects));
+      return defaultProjects;
+    }
+
+    function getStoredLeads() {
+      const savedLeads = JSON.parse(localStorage.getItem("leads"));
+      if (Array.isArray(savedLeads) && savedLeads.length > 0) {
+        return savedLeads;
+      }
+      localStorage.setItem("leads", JSON.stringify(defaultLeads));
+      return defaultLeads;
+    }
+
+    function formatDate(dateString) {
+      const months = [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+      ];
+
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+
+      return `${day} ${month} ${year}`;
+    }
+
+    function getProjectStatusClass(status) {
+      const statusMap = {
+        "On Progress": "bg-amber-50 text-amber-700",
+        "Revisi": "bg-sky-50 text-sky-700",
+        "Planning": "bg-blue-50 text-blue-700",
+        "Maintenance": "bg-emerald-50 text-emerald-700",
+        "Selesai": "bg-violet-50 text-violet-700"
+      };
+
+      return statusMap[status] || "bg-slate-100 text-slate-700";
+    }
+
+    function getProgressBarClass(status) {
+      const progressMap = {
+        "On Progress": "bg-amber-500",
+        "Revisi": "bg-sky-500",
+        "Planning": "bg-blue-500",
+        "Maintenance": "bg-emerald-500",
+        "Selesai": "bg-violet-500"
+      };
+
+      return progressMap[status] || "bg-slate-500";
+    }
+
+    function getLeadStatusClass(status) {
+      const statusMap = {
+        "New": "bg-blue-50 text-blue-700",
+        "Follow Up": "bg-sky-50 text-sky-700",
+        "Negotiation": "bg-amber-50 text-amber-700",
+        "Deal": "bg-emerald-50 text-emerald-700"
+      };
+
+      return statusMap[status] || "bg-slate-100 text-slate-700";
+    }
+
+    function renderProjects() {
+      const projectTableBody = document.getElementById("projectTableBody");
+      const heroProjectCount = document.getElementById("heroProjectCount");
+      const statsProjectCount = document.getElementById("statsProjectCount");
+
+      const projects = getStoredProjects();
+
+      heroProjectCount.textContent = projects.length;
+      statsProjectCount.textContent = projects.length;
+      projectTableBody.innerHTML = "";
+
+      projects.slice(0, 5).forEach((project) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td class="py-4">
+            <div class="font-semibold text-slate-900">${project.nama}</div>
+            <div class="text-sm text-slate-500">${project.kode}</div>
+          </td>
+          <td class="py-4 text-sm text-slate-700">${project.client}</td>
+          <td class="py-4 text-sm text-slate-700">${formatDate(project.deadline)}</td>
+          <td class="py-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${getProjectStatusClass(project.status)}">
+              ${project.status}
+            </span>
+          </td>
+          <td class="py-4">
+            <div class="h-2.5 w-28 rounded-full bg-slate-100">
+              <div
+                class="h-2.5 rounded-full ${getProgressBarClass(project.status)}"
+                style="width: ${project.progress}%"
+              ></div>
+            </div>
+            <span class="mt-1 block text-xs text-slate-500">${project.progress}%</span>
+          </td>
+        `;
+
+        projectTableBody.appendChild(row);
+      });
+    }
+
+    function toggleMenu(){
+const menu = document.getElementById("userMenu")
+menu.classList.toggle("hidden")
+}
+
+    function renderLeads() {
+      const leadTableBody = document.getElementById("leadTableBody");
+      const heroLeadCount = document.getElementById("heroLeadCount");
+      const statsLeadCount = document.getElementById("statsLeadCount");
+
+      const leads = getStoredLeads();
+
+      heroLeadCount.textContent = leads.length;
+      statsLeadCount.textContent = leads.length;
+      leadTableBody.innerHTML = "";
+
+      leads.slice(0, 5).forEach((lead) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td class="py-4 font-semibold text-slate-900">${lead.nama}</td>
+          <td class="py-4 text-sm text-slate-700">${lead.perusahaan}</td>
+          <td class="py-4 text-sm text-slate-700">${lead.layanan}</td>
+          <td class="py-4 text-sm text-slate-700">${lead.sumber}</td>
+          <td class="py-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${getLeadStatusClass(lead.status)}">
+              ${lead.status}
+            </span>
+          </td>
+        `;
+
+        leadTableBody.appendChild(row);
+      });
+    }
+
+    renderProjects();
+    renderLeads();
+  </script>
+  <script src="./auth.js"></script>
+  <script>
+    requireAuth();
+    fillLoggedInUser("loggedInUserName", "loggedInUserEmail");
+  </script>
 </body>
 </html>

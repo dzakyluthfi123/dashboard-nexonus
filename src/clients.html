@@ -58,12 +58,12 @@
             <span>Invoices</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./reports.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>📊</span>
             <span>Reports</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./settings.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>⚙️</span>
             <span>Settings</span>
           </a>
@@ -76,8 +76,8 @@
 
           <div class="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
             <p class="text-xs text-slate-400">Client Aktif</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-white">34</h3>
-            <p class="mt-2 text-xs font-semibold text-emerald-400">+5 client bulan ini</p>
+            <h3 id="sidebarActiveClientCount" class="mt-2 text-3xl font-extrabold text-white">0</h3>
+            <p id="sidebarNewClientInfo" class="mt-2 text-xs font-semibold text-emerald-400">0 client baru</p>
           </div>
         </div>
       </div>
@@ -92,12 +92,12 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <button id="exportButton" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
               Export
             </button>
-            <button class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
+            <a href="./tambah-client.html" class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
               + Tambah Client
-            </button>
+            </a>
           </div>
         </div>
       </header>
@@ -106,25 +106,25 @@
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Total Client</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">34</h3>
-            <p class="mt-2 text-xs font-semibold text-emerald-600">+5 client baru</p>
+            <h3 id="totalClientCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
+            <p class="mt-2 text-xs font-semibold text-emerald-600">Semua client tersimpan</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Client Aktif</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">28</h3>
+            <h3 id="activeClientCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-blue-600">Sedang berjalan</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Repeat Order</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">11</h3>
+            <h3 id="repeatOrderCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-amber-600">Client loyal</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Outstanding Invoice</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">7</h3>
+            <h3 id="outstandingInvoiceCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-rose-600">Perlu follow up</p>
           </div>
         </section>
@@ -132,8 +132,9 @@
         <section class="mt-6 rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
           <div class="grid gap-4 lg:grid-cols-4">
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Cari Client</label>
+              <label for="searchClient" class="mb-2 block text-sm font-semibold text-slate-700">Cari Client</label>
               <input
+                id="searchClient"
                 type="text"
                 placeholder="Nama, perusahaan, email..."
                 class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400"
@@ -141,28 +142,30 @@
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Status</option>
-                <option>Aktif</option>
-                <option>Maintenance</option>
-                <option>Inactive</option>
+              <label for="statusFilter" class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select id="statusFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Status">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Inactive">Inactive</option>
               </select>
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Layanan</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Layanan</option>
-                <option>Company Profile</option>
-                <option>Landing Page</option>
-                <option>Web App</option>
-                <option>Maintenance</option>
+              <label for="serviceFilter" class="mb-2 block text-sm font-semibold text-slate-700">Layanan</label>
+              <select id="serviceFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Layanan">Semua Layanan</option>
+                <option value="Company Profile">Company Profile</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Web App">Web App</option>
+                <option value="Maintenance Website">Maintenance Website</option>
+                <option value="Maintenance">Maintenance</option>
               </select>
             </div>
 
             <div class="flex items-end">
-              <button class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+              <button id="applyFilterButton" class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
                 Terapkan Filter
               </button>
             </div>
@@ -190,71 +193,7 @@
                     <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Aksi</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">PT Sinar Logistik</div>
-                      <div class="text-sm text-slate-500">contact@sinarlogistik.com</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">Company Profile</td>
-                    <td class="py-4 text-sm text-slate-700">3 Project</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Aktif</span>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">12 Feb 2026</td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">CV Kreatif Media</div>
-                      <div class="text-sm text-slate-500">hello@kreatifmedia.com</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">Landing Page</td>
-                    <td class="py-4 text-sm text-slate-700">2 Project</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">Maintenance</span>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">03 Jan 2026</td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">PT Global Industri</div>
-                      <div class="text-sm text-slate-500">info@globalindustri.com</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">Web Development</td>
-                    <td class="py-4 text-sm text-slate-700">1 Project</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Aktif</span>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">21 Mar 2026</td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">UD Prima Teknik</div>
-                      <div class="text-sm text-slate-500">admin@primateknik.com</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">Maintenance Website</td>
-                    <td class="py-4 text-sm text-slate-700">4 Project</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">Inactive</span>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">10 Nov 2025</td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="clientTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -264,53 +203,14 @@
               <h3 class="text-lg font-bold text-slate-900">Top Client</h3>
               <p class="mt-1 text-sm text-slate-500">Client dengan kontribusi terbesar</p>
 
-              <div class="mt-5 space-y-4">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">PT Sinar Logistik</p>
-                  <p class="mt-1 text-sm text-slate-500">3 Project • Total Rp 24.000.000</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">PT Global Industri</p>
-                  <p class="mt-1 text-sm text-slate-500">1 Project • Total Rp 18.000.000</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">CV Kreatif Media</p>
-                  <p class="mt-1 text-sm text-slate-500">2 Project • Total Rp 11.000.000</p>
-                </div>
-              </div>
+              <div id="topClientList" class="mt-5 space-y-4"></div>
             </div>
 
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
               <h3 class="text-lg font-bold text-slate-900">Catatan</h3>
               <p class="mt-1 text-sm text-slate-500">Follow up penting client</p>
 
-              <div class="mt-5 space-y-4">
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-amber-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">PT Sinar Logistik</p>
-                    <p class="text-sm text-slate-500">Perlu presentasi revisi homepage minggu ini</p>
-                  </div>
-                </div>
-
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-blue-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">CV Kreatif Media</p>
-                    <p class="text-sm text-slate-500">Minta update maintenance bulanan</p>
-                  </div>
-                </div>
-
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-rose-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">UD Prima Teknik</p>
-                    <p class="text-sm text-slate-500">Invoice lama belum lunas</p>
-                  </div>
-                </div>
-              </div>
+              <div id="clientNoteList" class="mt-5 space-y-4"></div>
             </div>
 
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
@@ -318,12 +218,12 @@
               <p class="mt-1 text-sm text-slate-500">Aksi cepat client management</p>
 
               <div class="mt-5 grid gap-3">
-                <button class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
+                <a href="./tambah-client.html" class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
                   + Tambah Client
-                </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                </a>
+                <a href="./tambah-project.html" class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   Buat Project Baru
-                </button>
+                </a>
                 <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   Buat Invoice
                 </button>
@@ -334,5 +234,303 @@
       </main>
     </div>
   </div>
+
+  <script>
+    const defaultClients = [
+      {
+        nama: "PT Sinar Logistik",
+        email: "contact@sinarlogistik.com",
+        layanan: "Company Profile",
+        projectCount: 3,
+        status: "Aktif",
+        lastDeal: "2026-02-12",
+        totalValue: 24000000,
+        outstandingInvoice: true,
+        note: "Perlu presentasi revisi homepage minggu ini"
+      },
+      {
+        nama: "CV Kreatif Media",
+        email: "hello@kreatifmedia.com",
+        layanan: "Landing Page",
+        projectCount: 2,
+        status: "Maintenance",
+        lastDeal: "2026-01-03",
+        totalValue: 11000000,
+        outstandingInvoice: false,
+        note: "Minta update maintenance bulanan"
+      },
+      {
+        nama: "PT Global Industri",
+        email: "info@globalindustri.com",
+        layanan: "Web Development",
+        projectCount: 1,
+        status: "Aktif",
+        lastDeal: "2026-03-21",
+        totalValue: 18000000,
+        outstandingInvoice: false,
+        note: "Project baru berjalan sesuai timeline"
+      },
+      {
+        nama: "UD Prima Teknik",
+        email: "admin@primateknik.com",
+        layanan: "Maintenance Website",
+        projectCount: 4,
+        status: "Inactive",
+        lastDeal: "2025-11-10",
+        totalValue: 9000000,
+        outstandingInvoice: true,
+        note: "Invoice lama belum lunas"
+      }
+    ];
+
+    function getStoredClients() {
+      const savedClients = JSON.parse(localStorage.getItem("clients"));
+      if (Array.isArray(savedClients) && savedClients.length > 0) {
+        return savedClients;
+      }
+
+      localStorage.setItem("clients", JSON.stringify(defaultClients));
+      return defaultClients;
+    }
+
+    function formatDate(dateString) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+      return `${day} ${month} ${year}`;
+    }
+
+    function formatCurrency(number) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(Number(number));
+    }
+
+    function getStatusClass(status) {
+      const statusMap = {
+        "Aktif": "bg-emerald-50 text-emerald-700",
+        "Maintenance": "bg-blue-50 text-blue-700",
+        "Inactive": "bg-slate-100 text-slate-700"
+      };
+
+      return statusMap[status] || "bg-slate-100 text-slate-700";
+    }
+
+    function renderStatistics(clients) {
+      const totalClientCount = document.getElementById("totalClientCount");
+      const activeClientCount = document.getElementById("activeClientCount");
+      const repeatOrderCount = document.getElementById("repeatOrderCount");
+      const outstandingInvoiceCount = document.getElementById("outstandingInvoiceCount");
+      const sidebarActiveClientCount = document.getElementById("sidebarActiveClientCount");
+      const sidebarNewClientInfo = document.getElementById("sidebarNewClientInfo");
+
+      const activeClients = clients.filter((client) => client.status === "Aktif").length;
+      const repeatOrders = clients.filter((client) => Number(client.projectCount) >= 2).length;
+      const outstandingInvoices = clients.filter((client) => Boolean(client.outstandingInvoice)).length;
+
+      totalClientCount.textContent = clients.length;
+      activeClientCount.textContent = activeClients;
+      repeatOrderCount.textContent = repeatOrders;
+      outstandingInvoiceCount.textContent = outstandingInvoices;
+      sidebarActiveClientCount.textContent = activeClients;
+      sidebarNewClientInfo.textContent = `${clients.length} total client tersimpan`;
+    }
+
+    function renderClientTable(clients) {
+      const clientTableBody = document.getElementById("clientTableBody");
+      clientTableBody.innerHTML = "";
+
+      if (clients.length === 0) {
+        clientTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-sm text-slate-500">
+              Data client tidak ditemukan.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      clients.forEach((client, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="py-4">
+            <div class="font-semibold text-slate-900">${client.nama}</div>
+            <div class="text-sm text-slate-500">${client.email}</div>
+          </td>
+          <td class="py-4 text-sm text-slate-700">${client.layanan}</td>
+          <td class="py-4 text-sm text-slate-700">${client.projectCount} Project</td>
+          <td class="py-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(client.status)}">
+              ${client.status}
+            </span>
+          </td>
+          <td class="py-4 text-sm text-slate-700">${formatDate(client.lastDeal)}</td>
+          <td class="py-4">
+            <button
+              type="button"
+              class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              onclick="showClientDetail(${index})"
+            >
+              Detail
+            </button>
+          </td>
+        `;
+        clientTableBody.appendChild(row);
+      });
+    }
+
+    function renderTopClients(clients) {
+      const topClientList = document.getElementById("topClientList");
+      topClientList.innerHTML = "";
+
+      const topClients = [...clients]
+        .sort((a, b) => Number(b.totalValue) - Number(a.totalValue))
+        .slice(0, 3);
+
+      if (topClients.length === 0) {
+        topClientList.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-sm text-slate-500">Belum ada data client.</p>
+          </div>
+        `;
+        return;
+      }
+
+      topClients.forEach((client) => {
+        const item = document.createElement("div");
+        item.className = "rounded-2xl border border-slate-200 bg-slate-50 p-4";
+        item.innerHTML = `
+          <p class="font-semibold text-slate-900">${client.nama}</p>
+          <p class="mt-1 text-sm text-slate-500">${client.projectCount} Project • Total ${formatCurrency(client.totalValue)}</p>
+        `;
+        topClientList.appendChild(item);
+      });
+    }
+
+    function renderClientNotes(clients) {
+      const clientNoteList = document.getElementById("clientNoteList");
+      clientNoteList.innerHTML = "";
+
+      const colors = ["bg-amber-500", "bg-blue-500", "bg-rose-500", "bg-emerald-500"];
+
+      if (clients.length === 0) {
+        clientNoteList.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-sm text-slate-500">Belum ada catatan client.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clients.slice(0, 3).forEach((client, index) => {
+        const item = document.createElement("div");
+        item.className = "flex gap-3";
+        item.innerHTML = `
+          <div class="mt-1 h-3 w-3 rounded-full ${colors[index % colors.length]}"></div>
+          <div>
+            <p class="text-sm font-semibold text-slate-900">${client.nama}</p>
+            <p class="text-sm text-slate-500">${client.note || "Belum ada catatan."}</p>
+          </div>
+        `;
+        clientNoteList.appendChild(item);
+      });
+    }
+
+    function filterClients() {
+      const allClients = getStoredClients();
+      const searchValue = document.getElementById("searchClient").value.trim().toLowerCase();
+      const statusValue = document.getElementById("statusFilter").value;
+      const serviceValue = document.getElementById("serviceFilter").value;
+
+      const filteredClients = allClients.filter((client) => {
+        const matchSearch =
+          client.nama.toLowerCase().includes(searchValue) ||
+          client.email.toLowerCase().includes(searchValue) ||
+          client.layanan.toLowerCase().includes(searchValue);
+
+        const matchStatus =
+          statusValue === "Semua Status" || client.status === statusValue;
+
+        const matchService =
+          serviceValue === "Semua Layanan" || client.layanan === serviceValue;
+
+        return matchSearch && matchStatus && matchService;
+      });
+
+      renderStatistics(filteredClients);
+      renderClientTable(filteredClients);
+      renderTopClients(filteredClients);
+      renderClientNotes(filteredClients);
+    }
+
+    function showClientDetail(index) {
+      const clients = getStoredClients();
+      const client = clients[index];
+
+      if (!client) return;
+
+      alert(
+        `Nama Client: ${client.nama}\n` +
+        `Email: ${client.email}\n` +
+        `Layanan: ${client.layanan}\n` +
+        `Jumlah Project: ${client.projectCount}\n` +
+        `Status: ${client.status}\n` +
+        `Last Deal: ${formatDate(client.lastDeal)}\n` +
+        `Total Nilai: ${formatCurrency(client.totalValue)}\n` +
+        `Outstanding Invoice: ${client.outstandingInvoice ? "Ya" : "Tidak"}\n` +
+        `Catatan: ${client.note || "-"}`
+      );
+    }
+
+    function exportClients() {
+      const clients = getStoredClients();
+
+      if (!clients.length) {
+        alert("Belum ada data client untuk diexport.");
+        return;
+      }
+
+      const header = ["Nama Client", "Email", "Layanan", "Jumlah Project", "Status", "Last Deal", "Total Nilai", "Outstanding Invoice", "Catatan"];
+      const rows = clients.map((client) => [
+        `"${client.nama}"`,
+        `"${client.email}"`,
+        `"${client.layanan}"`,
+        `"${client.projectCount}"`,
+        `"${client.status}"`,
+        `"${formatDate(client.lastDeal)}"`,
+        `"${formatCurrency(client.totalValue)}"`,
+        `"${client.outstandingInvoice ? "Ya" : "Tidak"}"`,
+        `"${client.note || ""}"`
+      ].join(","));
+
+      const csvContent = [header.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "clients-nexonus.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("searchClient").addEventListener("input", filterClients);
+    document.getElementById("statusFilter").addEventListener("change", filterClients);
+    document.getElementById("serviceFilter").addEventListener("change", filterClients);
+    document.getElementById("applyFilterButton").addEventListener("click", filterClients);
+    document.getElementById("exportButton").addEventListener("click", exportClients);
+
+    filterClients();
+  </script>
+  <script src="./auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
 </body>
 </html>

@@ -58,12 +58,12 @@
             <span>Invoices</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./reports.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>📊</span>
             <span>Reports</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./settings.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>⚙️</span>
             <span>Settings</span>
           </a>
@@ -76,8 +76,8 @@
 
           <div class="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
             <p class="text-xs text-slate-400">Project Aktif</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-white">12</h3>
-            <p class="mt-2 text-xs font-semibold text-emerald-400">4 deadline minggu ini</p>
+            <h3 id="sidebarProjectCount" class="mt-2 text-3xl font-extrabold text-white">0</h3>
+            <p id="sidebarDeadlineInfo" class="mt-2 text-xs font-semibold text-emerald-400">0 deadline minggu ini</p>
           </div>
         </div>
       </div>
@@ -92,12 +92,12 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <button id="exportButton" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
               Export
             </button>
-            <button class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
+            <a href="./tambah-project.html" class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
               + Buat Project
-            </button>
+            </a>
           </div>
         </div>
       </header>
@@ -106,64 +106,65 @@
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Total Project</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">24</h3>
+            <h3 id="totalProjectCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-blue-600">Semua histori project</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Project Aktif</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">12</h3>
+            <h3 id="activeProjectCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-emerald-600">Sedang berjalan</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Butuh Revisi</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">3</h3>
+            <h3 id="revisionProjectCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-amber-600">Perlu perhatian</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Deadline Dekat</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">4</h3>
-            <p class="mt-2 text-xs font-semibold text-rose-600">Minggu ini</p>
+            <h3 id="nearDeadlineCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
+            <p class="mt-2 text-xs font-semibold text-rose-600">7 hari ke depan</p>
           </div>
         </section>
 
         <section class="mt-6 rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
           <div class="grid gap-4 lg:grid-cols-4">
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Cari Project</label>
+              <label for="searchProject" class="mb-2 block text-sm font-semibold text-slate-700">Cari Project</label>
               <input
+                id="searchProject"
                 type="text"
-                placeholder="Nama project, client..."
+                placeholder="Nama project, client, kode..."
                 class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400"
               />
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Status</option>
-                <option>Planning</option>
-                <option>On Progress</option>
-                <option>Revisi</option>
-                <option>Done</option>
-                <option>Maintenance</option>
+              <label for="statusFilter" class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select id="statusFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Status">Semua Status</option>
+                <option value="Planning">Planning</option>
+                <option value="On Progress">On Progress</option>
+                <option value="Revisi">Revisi</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Maintenance">Maintenance</option>
               </select>
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Prioritas</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Prioritas</option>
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+              <label for="priorityFilter" class="mb-2 block text-sm font-semibold text-slate-700">Prioritas</label>
+              <select id="priorityFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Prioritas">Semua Prioritas</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
               </select>
             </div>
 
             <div class="flex items-end">
-              <button class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+              <button id="applyFilterButton" class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
                 Terapkan Filter
               </button>
             </div>
@@ -191,91 +192,7 @@
                     <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Aksi</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">Website Company Profile</div>
-                      <div class="text-sm text-slate-500">PRJ-001 • High Priority</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">PT Sinar Logistik</td>
-                    <td class="py-4 text-sm text-slate-700">28 Mar 2026</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">On Progress</span>
-                    </td>
-                    <td class="py-4">
-                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                        <div class="h-2.5 w-[70%] rounded-full bg-amber-500"></div>
-                      </div>
-                      <span class="mt-1 block text-xs text-slate-500">70%</span>
-                    </td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">Landing Page Promo</div>
-                      <div class="text-sm text-slate-500">PRJ-002 • Medium Priority</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">CV Media Kreatif</td>
-                    <td class="py-4 text-sm text-slate-700">02 Apr 2026</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">Revisi</span>
-                    </td>
-                    <td class="py-4">
-                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                        <div class="h-2.5 w-[85%] rounded-full bg-sky-500"></div>
-                      </div>
-                      <span class="mt-1 block text-xs text-slate-500">85%</span>
-                    </td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">Web App Internal</div>
-                      <div class="text-sm text-slate-500">PRJ-003 • High Priority</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">PT Global Industri</td>
-                    <td class="py-4 text-sm text-slate-700">10 Apr 2026</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">Planning</span>
-                    </td>
-                    <td class="py-4">
-                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                        <div class="h-2.5 w-[22%] rounded-full bg-blue-500"></div>
-                      </div>
-                      <span class="mt-1 block text-xs text-slate-500">22%</span>
-                    </td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">Maintenance Website</div>
-                      <div class="text-sm text-slate-500">PRJ-004 • Low Priority</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">UD Prima Teknik</td>
-                    <td class="py-4 text-sm text-slate-700">19 Mar 2026</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Maintenance</span>
-                    </td>
-                    <td class="py-4">
-                      <div class="h-2.5 w-28 rounded-full bg-slate-100">
-                        <div class="h-2.5 w-[92%] rounded-full bg-emerald-500"></div>
-                      </div>
-                      <span class="mt-1 block text-xs text-slate-500">92%</span>
-                    </td>
-                    <td class="py-4">
-                      <button class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Detail</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="projectListTable" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -284,70 +201,13 @@
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
               <h3 class="text-lg font-bold text-slate-900">Deadline Terdekat</h3>
               <p class="mt-1 text-sm text-slate-500">Project yang perlu diprioritaskan</p>
-
-              <div class="mt-5 space-y-4">
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">Website Company Profile</p>
-                  <p class="mt-1 text-sm text-slate-500">PT Sinar Logistik • 28 Mar 2026</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">Landing Page Promo</p>
-                  <p class="mt-1 text-sm text-slate-500">CV Media Kreatif • 02 Apr 2026</p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p class="font-semibold text-slate-900">Web App Internal</p>
-                  <p class="mt-1 text-sm text-slate-500">PT Global Industri • 10 Apr 2026</p>
-                </div>
-              </div>
+              <div id="nearestDeadlineList" class="mt-5 space-y-4"></div>
             </div>
 
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
               <h3 class="text-lg font-bold text-slate-900">Status Ringkasan</h3>
               <p class="mt-1 text-sm text-slate-500">Distribusi status project saat ini</p>
-
-              <div class="mt-5 space-y-4">
-                <div>
-                  <div class="mb-2 flex items-center justify-between text-sm">
-                    <span class="font-medium text-slate-700">Planning</span>
-                    <span class="text-slate-500">2</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-slate-100">
-                    <div class="h-2 w-[20%] rounded-full bg-blue-500"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="mb-2 flex items-center justify-between text-sm">
-                    <span class="font-medium text-slate-700">On Progress</span>
-                    <span class="text-slate-500">5</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-slate-100">
-                    <div class="h-2 w-[50%] rounded-full bg-amber-500"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="mb-2 flex items-center justify-between text-sm">
-                    <span class="font-medium text-slate-700">Revisi</span>
-                    <span class="text-slate-500">3</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-slate-100">
-                    <div class="h-2 w-[30%] rounded-full bg-sky-500"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="mb-2 flex items-center justify-between text-sm">
-                    <span class="font-medium text-slate-700">Maintenance</span>
-                    <span class="text-slate-500">2</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-slate-100">
-                    <div class="h-2 w-[20%] rounded-full bg-emerald-500"></div>
-                  </div>
-                </div>
-              </div>
+              <div id="statusSummaryList" class="mt-5 space-y-4"></div>
             </div>
 
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
@@ -355,9 +215,9 @@
               <p class="mt-1 text-sm text-slate-500">Aksi cepat project management</p>
 
               <div class="mt-5 grid gap-3">
-                <button class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
+                <a href="./tambah-project.html" class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
                   + Buat Project
-                </button>
+                </a>
                 <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   Assign Deadline
                 </button>
@@ -371,5 +231,336 @@
       </main>
     </div>
   </div>
+
+  <script>
+    const defaultProjects = [
+      {
+        nama: "Website Company Profile",
+        kode: "PRJ-001",
+        client: "PT Sinar Logistik",
+        deadline: "2026-03-28",
+        status: "On Progress",
+        progress: 70,
+        prioritas: "High"
+      },
+      {
+        nama: "Landing Page Promo",
+        kode: "PRJ-002",
+        client: "CV Media Kreatif",
+        deadline: "2026-04-02",
+        status: "Revisi",
+        progress: 85,
+        prioritas: "Medium"
+      },
+      {
+        nama: "Web App Internal",
+        kode: "PRJ-003",
+        client: "PT Global Industri",
+        deadline: "2026-04-10",
+        status: "Planning",
+        progress: 22,
+        prioritas: "High"
+      },
+      {
+        nama: "Maintenance Website",
+        kode: "PRJ-004",
+        client: "UD Prima Teknik",
+        deadline: "2026-03-19",
+        status: "Maintenance",
+        progress: 92,
+        prioritas: "Low"
+      }
+    ];
+
+    function getPriorityFromProgress(progress) {
+      const value = Number(progress);
+      if (value >= 80) return "Low";
+      if (value >= 40) return "Medium";
+      return "High";
+    }
+
+    function getStoredProjects() {
+      const savedProjects = JSON.parse(localStorage.getItem("projects"));
+
+      if (Array.isArray(savedProjects) && savedProjects.length > 0) {
+        return savedProjects.map((project) => ({
+          ...project,
+          prioritas: project.prioritas || getPriorityFromProgress(project.progress)
+        }));
+      }
+
+      localStorage.setItem("projects", JSON.stringify(defaultProjects));
+      return defaultProjects;
+    }
+
+    function formatDate(dateString) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+      return `${day} ${month} ${year}`;
+    }
+
+    function getStatusClass(status) {
+      const statusMap = {
+        "Planning": "bg-blue-50 text-blue-700",
+        "On Progress": "bg-amber-50 text-amber-700",
+        "Revisi": "bg-sky-50 text-sky-700",
+        "Maintenance": "bg-emerald-50 text-emerald-700",
+        "Selesai": "bg-violet-50 text-violet-700"
+      };
+      return statusMap[status] || "bg-slate-100 text-slate-700";
+    }
+
+    function getProgressBarClass(status) {
+      const progressMap = {
+        "Planning": "bg-blue-500",
+        "On Progress": "bg-amber-500",
+        "Revisi": "bg-sky-500",
+        "Maintenance": "bg-emerald-500",
+        "Selesai": "bg-violet-500"
+      };
+      return progressMap[status] || "bg-slate-500";
+    }
+
+    function getDaysDifference(dateString) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const targetDate = new Date(dateString);
+      targetDate.setHours(0, 0, 0, 0);
+
+      const diffTime = targetDate - today;
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    }
+
+    function countNearDeadlines(projects) {
+      return projects.filter((project) => {
+        const daysLeft = getDaysDifference(project.deadline);
+        return daysLeft >= 0 && daysLeft <= 7;
+      }).length;
+    }
+
+    function renderStatistics(projects) {
+      document.getElementById("totalProjectCount").textContent = projects.length;
+      document.getElementById("sidebarProjectCount").textContent = projects.length;
+
+      const activeStatuses = ["Planning", "On Progress", "Revisi", "Maintenance"];
+      const activeCount = projects.filter((project) => activeStatuses.includes(project.status)).length;
+      document.getElementById("activeProjectCount").textContent = activeCount;
+
+      const revisionCount = projects.filter((project) => project.status === "Revisi").length;
+      document.getElementById("revisionProjectCount").textContent = revisionCount;
+
+      const nearDeadline = countNearDeadlines(projects);
+      document.getElementById("nearDeadlineCount").textContent = nearDeadline;
+      document.getElementById("sidebarDeadlineInfo").textContent = `${nearDeadline} deadline minggu ini`;
+    }
+
+    function renderProjectTable(projects) {
+      const tableBody = document.getElementById("projectListTable");
+      tableBody.innerHTML = "";
+
+      if (projects.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-sm text-slate-500">
+              Data project tidak ditemukan.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      projects.forEach((project) => {
+        const priority = project.prioritas || getPriorityFromProgress(project.progress);
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="py-4">
+            <div class="font-semibold text-slate-900">${project.nama}</div>
+            <div class="text-sm text-slate-500">${project.kode} • ${priority} Priority</div>
+          </td>
+          <td class="py-4 text-sm text-slate-700">${project.client}</td>
+          <td class="py-4 text-sm text-slate-700">${formatDate(project.deadline)}</td>
+          <td class="py-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(project.status)}">
+              ${project.status}
+            </span>
+          </td>
+          <td class="py-4">
+            <div class="h-2.5 w-28 rounded-full bg-slate-100">
+              <div
+                class="h-2.5 rounded-full ${getProgressBarClass(project.status)}"
+                style="width: ${project.progress}%"
+              ></div>
+            </div>
+            <span class="mt-1 block text-xs text-slate-500">${project.progress}%</span>
+          </td>
+          <td class="py-4">
+            <button
+              type="button"
+              class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              onclick="showProjectDetail('${project.kode}')"
+            >
+              Detail
+            </button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function renderNearestDeadlines(projects) {
+      const container = document.getElementById("nearestDeadlineList");
+      container.innerHTML = "";
+
+      const sortedProjects = [...projects]
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+        .slice(0, 3);
+
+      if (sortedProjects.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-sm text-slate-500">Belum ada project.</p>
+          </div>
+        `;
+        return;
+      }
+
+      sortedProjects.forEach((project) => {
+        const item = document.createElement("div");
+        item.className = "rounded-2xl border border-slate-200 bg-slate-50 p-4";
+        item.innerHTML = `
+          <p class="font-semibold text-slate-900">${project.nama}</p>
+          <p class="mt-1 text-sm text-slate-500">${project.client} • ${formatDate(project.deadline)}</p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderStatusSummary(projects) {
+      const container = document.getElementById("statusSummaryList");
+      container.innerHTML = "";
+
+      const statuses = [
+        { name: "Planning", color: "bg-blue-500" },
+        { name: "On Progress", color: "bg-amber-500" },
+        { name: "Revisi", color: "bg-sky-500" },
+        { name: "Maintenance", color: "bg-emerald-500" },
+        { name: "Selesai", color: "bg-violet-500" }
+      ];
+
+      const total = projects.length || 1;
+
+      statuses.forEach((statusItem) => {
+        const count = projects.filter((project) => project.status === statusItem.name).length;
+        const percentage = Math.round((count / total) * 100);
+
+        const block = document.createElement("div");
+        block.innerHTML = `
+          <div class="mb-2 flex items-center justify-between text-sm">
+            <span class="font-medium text-slate-700">${statusItem.name}</span>
+            <span class="text-slate-500">${count}</span>
+          </div>
+          <div class="h-2 rounded-full bg-slate-100">
+            <div class="h-2 rounded-full ${statusItem.color}" style="width: ${percentage}%"></div>
+          </div>
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    function filterProjects() {
+      const allProjects = getStoredProjects();
+
+      const searchValue = document.getElementById("searchProject").value.trim().toLowerCase();
+      const statusValue = document.getElementById("statusFilter").value;
+      const priorityValue = document.getElementById("priorityFilter").value;
+
+      const filteredProjects = allProjects.filter((project) => {
+        const priority = project.prioritas || getPriorityFromProgress(project.progress);
+
+        const matchSearch =
+          project.nama.toLowerCase().includes(searchValue) ||
+          project.kode.toLowerCase().includes(searchValue) ||
+          project.client.toLowerCase().includes(searchValue);
+
+        const matchStatus =
+          statusValue === "Semua Status" || project.status === statusValue;
+
+        const matchPriority =
+          priorityValue === "Semua Prioritas" || priority === priorityValue;
+
+        return matchSearch && matchStatus && matchPriority;
+      });
+
+      renderProjectTable(filteredProjects);
+      renderStatistics(filteredProjects);
+      renderNearestDeadlines(filteredProjects);
+      renderStatusSummary(filteredProjects);
+    }
+
+    function showProjectDetail(projectCode) {
+      const projects = getStoredProjects();
+      const project = projects.find((item) => item.kode === projectCode);
+
+      if (!project) return;
+
+      alert(
+        `Nama Project: ${project.nama}\n` +
+        `Kode: ${project.kode}\n` +
+        `Client: ${project.client}\n` +
+        `Deadline: ${formatDate(project.deadline)}\n` +
+        `Status: ${project.status}\n` +
+        `Progress: ${project.progress}%\n` +
+        `Prioritas: ${project.prioritas || getPriorityFromProgress(project.progress)}`
+      );
+    }
+
+    function exportProjects() {
+      const projects = getStoredProjects();
+
+      if (!projects.length) {
+        alert("Belum ada data project untuk diexport.");
+        return;
+      }
+
+      const header = ["Nama Project", "Kode Project", "Client", "Deadline", "Status", "Progress", "Prioritas"];
+      const rows = projects.map((project) => [
+        `"${project.nama}"`,
+        `"${project.kode}"`,
+        `"${project.client}"`,
+        `"${formatDate(project.deadline)}"`,
+        `"${project.status}"`,
+        `"${project.progress}%"`,
+        `"${project.prioritas || getPriorityFromProgress(project.progress)}"`
+      ].join(","));
+
+      const csvContent = [header.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "projects-nexonus.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("searchProject").addEventListener("input", filterProjects);
+    document.getElementById("statusFilter").addEventListener("change", filterProjects);
+    document.getElementById("priorityFilter").addEventListener("change", filterProjects);
+    document.getElementById("applyFilterButton").addEventListener("click", filterProjects);
+    document.getElementById("exportButton").addEventListener("click", exportProjects);
+
+    filterProjects();
+  </script>
+  <script src="./auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
 </body>
 </html>

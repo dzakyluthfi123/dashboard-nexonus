@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambah Client - NEXONUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./output.css" />
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <div class="min-h-screen lg:flex">
+    <aside class="hidden w-72 flex-col bg-slate-950 text-white lg:flex">
+      <div class="border-b border-white/10 px-6 py-7">
+        <div class="rounded-3xl border border-white/10 bg-white/5 px-5 py-6">
+          <h1 class="text-3xl font-extrabold tracking-[0.22em] text-white">NEXONUS</h1>
+          <p class="mt-2 text-xs uppercase tracking-[0.2em] text-slate-300">Teknologi Digital</p>
+          <div class="mt-5 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <div class="mt-4">
+            <p class="text-sm font-semibold text-white">Tambah Client</p>
+            <p class="text-xs text-slate-400">Management System</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 px-4 py-6">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          Main Navigation
+        </p>
+
+        <nav class="mt-4 space-y-2">
+          <a href="./index.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>🏠</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="./clients.html" class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold shadow-lg shadow-cyan-900/20">
+            <span>👥</span>
+            <span>Clients</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur">
+        <div class="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Tambah Client</h2>
+            <p class="text-sm text-slate-500">Tambahkan data client baru ke sistem</p>
+          </div>
+
+          <a
+            href="./clients.html"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            ← Kembali ke Clients
+          </a>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 sm:px-6 lg:px-8">
+        <section class="mx-auto max-w-4xl rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200/70 sm:p-8">
+          <div class="mb-8">
+            <h1 class="text-2xl font-extrabold text-slate-900">Form Tambah Client</h1>
+            <p class="mt-2 text-sm text-slate-500">
+              Isi data client sesuai kebutuhan halaman client management.
+            </p>
+          </div>
+
+          <form id="clientForm" class="grid gap-6 md:grid-cols-2" novalidate>
+            <div>
+              <label for="nama" class="mb-2 block text-sm font-semibold text-slate-700">Nama Client / Perusahaan</label>
+              <input
+                type="text"
+                id="nama"
+                placeholder="Contoh: PT Sinar Logistik"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="contact@perusahaan.com"
+                inputmode="email"
+                autocomplete="email"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+              <p id="emailError" class="mt-2 hidden text-xs font-medium text-rose-600">
+                Masukkan email valid. Contoh: contact@perusahaan.com
+              </p>
+            </div>
+
+            <div>
+              <label for="layanan" class="mb-2 block text-sm font-semibold text-slate-700">Layanan</label>
+              <select
+                id="layanan"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              >
+                <option value="">Pilih layanan</option>
+                <option value="Company Profile">Company Profile</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Web App">Web App</option>
+                <option value="Maintenance Website">Maintenance Website</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="projectCount" class="mb-2 block text-sm font-semibold text-slate-700">Jumlah Project</label>
+              <input
+                type="number"
+                id="projectCount"
+                min="0"
+                placeholder="Contoh: 2"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="status" class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select
+                id="status"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              >
+                <option value="">Pilih status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lastDeal" class="mb-2 block text-sm font-semibold text-slate-700">Last Deal</label>
+              <input
+                type="date"
+                id="lastDeal"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="totalValue" class="mb-2 block text-sm font-semibold text-slate-700">Total Nilai Kerja Sama</label>
+              <input
+                type="number"
+                id="totalValue"
+                min="0"
+                placeholder="Contoh: 15000000"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="outstandingInvoice" class="mb-2 block text-sm font-semibold text-slate-700">Outstanding Invoice</label>
+              <select
+                id="outstandingInvoice"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              >
+                <option value="">Pilih</option>
+                <option value="false">Tidak</option>
+                <option value="true">Ya</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="note" class="mb-2 block text-sm font-semibold text-slate-700">Catatan</label>
+              <textarea
+                id="note"
+                rows="4"
+                placeholder="Contoh: Perlu follow up proposal minggu depan"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              ></textarea>
+            </div>
+
+            <div class="md:col-span-2 flex flex-wrap gap-3 pt-2">
+              <button
+                type="submit"
+                class="rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Simpan Client
+              </button>
+
+              <a
+                href="./clients.html"
+                class="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              >
+                Batal
+              </a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const clientForm = document.getElementById("clientForm");
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+
+    function isValidEmail(email) {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailPattern.test(email);
+    }
+
+    function showEmailError(message = "Masukkan email valid. Contoh: contact@perusahaan.com") {
+      emailError.textContent = message;
+      emailError.classList.remove("hidden");
+      emailInput.classList.add("border-rose-500", "focus:border-rose-500", "focus:ring-rose-100");
+    }
+
+    function hideEmailError() {
+      emailError.classList.add("hidden");
+      emailInput.classList.remove("border-rose-500", "focus:border-rose-500", "focus:ring-rose-100");
+    }
+
+    emailInput.addEventListener("input", function () {
+      const value = emailInput.value.trim().toLowerCase();
+      emailInput.value = value;
+
+      if (!value) {
+        hideEmailError();
+        return;
+      }
+
+      if (isValidEmail(value)) {
+        hideEmailError();
+      } else {
+        showEmailError();
+      }
+    });
+
+    clientForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const layanan = document.getElementById("layanan").value;
+      const projectCount = Number(document.getElementById("projectCount").value);
+      const status = document.getElementById("status").value;
+      const lastDeal = document.getElementById("lastDeal").value;
+      const totalValue = Number(document.getElementById("totalValue").value);
+      const outstandingInvoice = document.getElementById("outstandingInvoice").value === "true";
+      const note = document.getElementById("note").value.trim();
+
+      if (!nama || !email || !layanan || !status || !lastDeal) {
+        alert("Semua field wajib diisi.");
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showEmailError("Format email tidak valid. Contoh: contact@perusahaan.com");
+        emailInput.focus();
+        return;
+      }
+
+      if (projectCount < 0) {
+        alert("Jumlah project tidak boleh kurang dari 0.");
+        return;
+      }
+
+      if (totalValue < 0) {
+        alert("Total nilai kerja sama tidak boleh kurang dari 0.");
+        return;
+      }
+
+      hideEmailError();
+
+      const clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+      const emailSudahAda = clients.some(
+        (client) => String(client.email).toLowerCase() === email
+      );
+
+      if (emailSudahAda) {
+        showEmailError("Email client sudah terdaftar. Gunakan email lain.");
+        emailInput.focus();
+        return;
+      }
+
+      const newClient = {
+        nama,
+        email,
+        layanan,
+        projectCount,
+        status,
+        lastDeal,
+        totalValue,
+        outstandingInvoice,
+        note
+      };
+
+      clients.push(newClient);
+      localStorage.setItem("clients", JSON.stringify(clients));
+
+      window.location.href = "./clients.html";
+    });
+  </script>
+</body>
+</html>

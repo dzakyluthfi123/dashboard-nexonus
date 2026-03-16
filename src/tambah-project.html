@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambah Project - NEXONUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./output.css" />
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <div class="min-h-screen lg:flex">
+    <!-- Sidebar -->
+    <aside class="hidden w-72 flex-col bg-slate-950 text-white lg:flex">
+      <div class="border-b border-white/10 px-6 py-7">
+        <div class="rounded-3xl border border-white/10 bg-white/5 px-5 py-6">
+          <h1 class="text-3xl font-extrabold tracking-[0.22em] text-white">NEXONUS</h1>
+          <p class="mt-2 text-xs uppercase tracking-[0.2em] text-slate-300">Teknologi Digital</p>
+          <div class="mt-5 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <div class="mt-4">
+            <p class="text-sm font-semibold text-white">Dashboard</p>
+            <p class="text-xs text-slate-400">Management System</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 px-4 py-6">
+        <p class="px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          Main Navigation
+        </p>
+
+        <nav class="mt-4 space-y-2">
+          <a href="index.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+            <span>🏠</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="projects.html" class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold shadow-lg shadow-cyan-900/20">
+            <span>🗂️</span>
+            <span>Projects</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="min-w-0 flex-1">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur">
+        <div class="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Tambah Project</h2>
+            <p class="text-sm text-slate-500">Tambahkan data project baru ke dashboard</p>
+          </div>
+
+          <a
+            href="index.html"
+            class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            ← Kembali ke Dashboard
+          </a>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 sm:px-6 lg:px-8">
+        <section class="mx-auto max-w-4xl rounded-[28px] bg-white p-6 shadow-lg ring-1 ring-slate-200/70 sm:p-8">
+          <div class="mb-8">
+            <h1 class="text-2xl font-extrabold text-slate-900">Form Project Aktif</h1>
+            <p class="mt-2 text-sm text-slate-500">
+              Form ini sudah disesuaikan dengan kolom pada tabel Project Aktif.
+            </p>
+          </div>
+
+          <form id="projectForm" class="grid gap-6 md:grid-cols-2">
+            <div>
+              <label for="nama_project" class="mb-2 block text-sm font-semibold text-slate-700">Nama Project</label>
+              <input
+                type="text"
+                id="nama_project"
+                name="nama_project"
+                placeholder="Contoh: Website Company Profile"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="kode_project" class="mb-2 block text-sm font-semibold text-slate-700">Kode Project</label>
+              <input
+                type="text"
+                id="kode_project"
+                name="kode_project"
+                placeholder="Contoh: PRJ-005"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="client" class="mb-2 block text-sm font-semibold text-slate-700">Nama Client</label>
+              <input
+                type="text"
+                id="client"
+                name="client"
+                placeholder="Contoh: PT Sinar Logistik"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="deadline" class="mb-2 block text-sm font-semibold text-slate-700">Deadline</label>
+              <input
+                type="date"
+                id="deadline"
+                name="deadline"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="status" class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select
+                id="status"
+                name="status"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              >
+                <option value="">Pilih status</option>
+                <option value="Planning">Planning</option>
+                <option value="On Progress">On Progress</option>
+                <option value="Revisi">Revisi</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="progress" class="mb-2 block text-sm font-semibold text-slate-700">Progress (%)</label>
+              <input
+                type="number"
+                id="progress"
+                name="progress"
+                min="0"
+                max="100"
+                placeholder="Contoh: 70"
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            <div class="md:col-span-2 flex flex-wrap gap-3 pt-2">
+              <button
+                type="submit"
+                class="rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Simpan Project
+              </button>
+
+              <a
+                href="index.html"
+                class="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              >
+                Batal
+              </a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const projectForm = document.getElementById("projectForm");
+
+    projectForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nama = document.getElementById("nama_project").value.trim();
+      const kode = document.getElementById("kode_project").value.trim().toUpperCase();
+      const client = document.getElementById("client").value.trim();
+      const deadline = document.getElementById("deadline").value;
+      const status = document.getElementById("status").value;
+      const progress = Number(document.getElementById("progress").value);
+
+      const newProject = {
+        nama,
+        kode,
+        client,
+        deadline,
+        status,
+        progress
+      };
+
+      const existingProjects = JSON.parse(localStorage.getItem("projects")) || [];
+      existingProjects.push(newProject);
+      localStorage.setItem("projects", JSON.stringify(existingProjects));
+
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

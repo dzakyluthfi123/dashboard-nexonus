@@ -58,12 +58,12 @@
             <span>Invoices</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./reports.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>📊</span>
             <span>Reports</span>
           </a>
 
-          <a href="#" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <a href="./settings.html" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
             <span>⚙️</span>
             <span>Settings</span>
           </a>
@@ -76,8 +76,8 @@
 
           <div class="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
             <p class="text-xs text-slate-400">Outstanding Invoice</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-white">Rp 18,2jt</h3>
-            <p class="mt-2 text-xs font-semibold text-amber-400">7 invoice belum lunas</p>
+            <h3 id="sidebarOutstandingAmount" class="mt-2 text-3xl font-extrabold text-white">Rp 0</h3>
+            <p id="sidebarOutstandingCount" class="mt-2 text-xs font-semibold text-amber-400">0 invoice belum lunas</p>
           </div>
         </div>
       </div>
@@ -92,12 +92,12 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <button id="exportButton" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
               Export
             </button>
-            <button class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
+            <a href="./tambah-invoice.html" class="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">
               + Buat Invoice
-            </button>
+            </a>
           </div>
         </div>
       </header>
@@ -106,25 +106,25 @@
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Total Invoice</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">42</h3>
+            <h3 id="totalInvoiceCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-blue-600">Semua invoice tercatat</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Paid</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">25</h3>
+            <h3 id="paidInvoiceCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-emerald-600">Sudah dibayar</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Pending</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">10</h3>
+            <h3 id="pendingInvoiceCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-amber-600">Menunggu pembayaran</p>
           </div>
 
           <div class="rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
             <p class="text-sm font-medium text-slate-500">Overdue</p>
-            <h3 class="mt-2 text-3xl font-extrabold text-slate-900">7</h3>
+            <h3 id="overdueInvoiceCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</h3>
             <p class="mt-2 text-xs font-semibold text-rose-600">Perlu follow up</p>
           </div>
         </section>
@@ -132,8 +132,9 @@
         <section class="mt-6 rounded-3xl bg-white p-5 shadow-lg ring-1 ring-slate-200/70">
           <div class="grid gap-4 lg:grid-cols-4">
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Cari Invoice</label>
+              <label for="searchInvoice" class="mb-2 block text-sm font-semibold text-slate-700">Cari Invoice</label>
               <input
+                id="searchInvoice"
                 type="text"
                 placeholder="Nomor invoice, client..."
                 class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400"
@@ -141,27 +142,27 @@
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Status</option>
-                <option>Paid</option>
-                <option>Pending</option>
-                <option>Overdue</option>
+              <label for="statusFilter" class="mb-2 block text-sm font-semibold text-slate-700">Status</label>
+              <select id="statusFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Status">Semua Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
               </select>
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-slate-700">Periode</label>
-              <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
-                <option>Semua Periode</option>
-                <option>Bulan Ini</option>
-                <option>Bulan Lalu</option>
-                <option>Tahun Ini</option>
+              <label for="periodFilter" class="mb-2 block text-sm font-semibold text-slate-700">Periode</label>
+              <select id="periodFilter" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-400">
+                <option value="Semua Periode">Semua Periode</option>
+                <option value="Bulan Ini">Bulan Ini</option>
+                <option value="Bulan Lalu">Bulan Lalu</option>
+                <option value="Tahun Ini">Tahun Ini</option>
               </select>
             </div>
 
             <div class="flex items-end">
-              <button class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+              <button id="applyFilterButton" class="w-full rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
                 Terapkan Filter
               </button>
             </div>
@@ -187,63 +188,7 @@
                     <th class="pb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Status</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">INV-001</div>
-                      <div class="text-sm text-slate-500">Website Company Profile</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">PT Sinar Logistik</td>
-                    <td class="py-4 text-sm text-slate-700">12 Mar 2026</td>
-                    <td class="py-4 text-sm text-slate-700">19 Mar 2026</td>
-                    <td class="py-4 font-semibold text-slate-900">Rp 4.500.000</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">Pending</span>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">INV-002</div>
-                      <div class="text-sm text-slate-500">Landing Page Promo</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">CV Kreatif Media</td>
-                    <td class="py-4 text-sm text-slate-700">10 Mar 2026</td>
-                    <td class="py-4 text-sm text-slate-700">17 Mar 2026</td>
-                    <td class="py-4 font-semibold text-slate-900">Rp 2.000.000</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">Overdue</span>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">INV-003</div>
-                      <div class="text-sm text-slate-500">Web App Internal</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">PT Global Industri</td>
-                    <td class="py-4 text-sm text-slate-700">08 Mar 2026</td>
-                    <td class="py-4 text-sm text-slate-700">15 Mar 2026</td>
-                    <td class="py-4 font-semibold text-slate-900">Rp 7.500.000</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Paid</span>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td class="py-4">
-                      <div class="font-semibold text-slate-900">INV-004</div>
-                      <div class="text-sm text-slate-500">Maintenance Website</div>
-                    </td>
-                    <td class="py-4 text-sm text-slate-700">UD Prima Teknik</td>
-                    <td class="py-4 text-sm text-slate-700">05 Mar 2026</td>
-                    <td class="py-4 text-sm text-slate-700">12 Mar 2026</td>
-                    <td class="py-4 font-semibold text-slate-900">Rp 1.500.000</td>
-                    <td class="py-4">
-                      <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">Overdue</span>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="invoiceTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -256,17 +201,17 @@
               <div class="mt-5 space-y-4">
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <p class="text-sm text-slate-500">Total Tagihan</p>
-                  <p class="mt-1 text-2xl font-extrabold text-slate-900">Rp 32.500.000</p>
+                  <p id="summaryTotalInvoice" class="mt-1 text-2xl font-extrabold text-slate-900">Rp 0</p>
                 </div>
 
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <p class="text-sm text-slate-500">Sudah Dibayar</p>
-                  <p class="mt-1 text-2xl font-extrabold text-emerald-600">Rp 14.300.000</p>
+                  <p id="summaryPaidInvoice" class="mt-1 text-2xl font-extrabold text-emerald-600">Rp 0</p>
                 </div>
 
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <p class="text-sm text-slate-500">Belum Dibayar</p>
-                  <p class="mt-1 text-2xl font-extrabold text-amber-600">Rp 18.200.000</p>
+                  <p id="summaryUnpaidInvoice" class="mt-1 text-2xl font-extrabold text-amber-600">Rp 0</p>
                 </div>
               </div>
             </div>
@@ -275,31 +220,7 @@
               <h3 class="text-lg font-bold text-slate-900">Invoice Overdue</h3>
               <p class="mt-1 text-sm text-slate-500">Butuh follow up segera</p>
 
-              <div class="mt-5 space-y-4">
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-rose-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">INV-002 • CV Kreatif Media</p>
-                    <p class="text-sm text-slate-500">Terlambat 3 hari • Rp 2.000.000</p>
-                  </div>
-                </div>
-
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-rose-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">INV-004 • UD Prima Teknik</p>
-                    <p class="text-sm text-slate-500">Terlambat 5 hari • Rp 1.500.000</p>
-                  </div>
-                </div>
-
-                <div class="flex gap-3">
-                  <div class="mt-1 h-3 w-3 rounded-full bg-amber-500"></div>
-                  <div>
-                    <p class="text-sm font-semibold text-slate-900">INV-001 • PT Sinar Logistik</p>
-                    <p class="text-sm text-slate-500">Jatuh tempo besok • Rp 4.500.000</p>
-                  </div>
-                </div>
-              </div>
+              <div id="overdueList" class="mt-5 space-y-4"></div>
             </div>
 
             <div class="rounded-3xl bg-white p-6 shadow-lg ring-1 ring-slate-200/70">
@@ -307,13 +228,13 @@
               <p class="mt-1 text-sm text-slate-500">Aksi cepat invoice management</p>
 
               <div class="mt-5 grid gap-3">
-                <button class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
+                <a href="./tambah-invoice.html" class="rounded-2xl bg-slate-950 px-4 py-3 text-left text-sm font-semibold text-white">
                   + Buat Invoice
-                </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                </a>
+                <button id="reminderButton" class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   Kirim Reminder
                 </button>
-                <button class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                <button id="pdfButton" class="rounded-2xl border border-slate-200 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   Export PDF
                 </button>
               </div>
@@ -323,5 +244,387 @@
       </main>
     </div>
   </div>
+
+  <script>
+    const defaultInvoices = [
+      {
+        nomor: "INV-001",
+        project: "Website Company Profile",
+        client: "PT Sinar Logistik",
+        tanggal: "2026-03-12",
+        jatuhTempo: "2026-03-19",
+        nominal: 4500000,
+        status: "Pending"
+      },
+      {
+        nomor: "INV-002",
+        project: "Landing Page Promo",
+        client: "CV Kreatif Media",
+        tanggal: "2026-03-10",
+        jatuhTempo: "2026-03-17",
+        nominal: 2000000,
+        status: "Overdue"
+      },
+      {
+        nomor: "INV-003",
+        project: "Web App Internal",
+        client: "PT Global Industri",
+        tanggal: "2026-03-08",
+        jatuhTempo: "2026-03-15",
+        nominal: 7500000,
+        status: "Paid"
+      },
+      {
+        nomor: "INV-004",
+        project: "Maintenance Website",
+        client: "UD Prima Teknik",
+        tanggal: "2026-03-05",
+        jatuhTempo: "2026-03-12",
+        nominal: 1500000,
+        status: "Overdue"
+      }
+    ];
+
+    function getStoredInvoices() {
+      const savedInvoices = JSON.parse(localStorage.getItem("invoices"));
+      if (Array.isArray(savedInvoices) && savedInvoices.length > 0) {
+        return savedInvoices;
+      }
+
+      localStorage.setItem("invoices", JSON.stringify(defaultInvoices));
+      return defaultInvoices;
+    }
+
+    function formatDate(dateString) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+      return `${day} ${month} ${year}`;
+    }
+
+    function formatCurrency(number) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(Number(number));
+    }
+
+    function getStatusClass(status) {
+      const statusMap = {
+        "Paid": "bg-emerald-50 text-emerald-700",
+        "Pending": "bg-amber-50 text-amber-700",
+        "Overdue": "bg-rose-50 text-rose-700"
+      };
+
+      return statusMap[status] || "bg-slate-100 text-slate-700";
+    }
+
+    function isInPeriod(dateString, period) {
+      if (period === "Semua Periode") return true;
+
+      const targetDate = new Date(dateString);
+      const today = new Date();
+
+      const currentMonth = today.getMonth();
+      const currentYear = today.getFullYear();
+
+      const lastMonthDate = new Date(currentYear, currentMonth - 1, 1);
+      const lastMonth = lastMonthDate.getMonth();
+      const lastMonthYear = lastMonthDate.getFullYear();
+
+      if (period === "Bulan Ini") {
+        return targetDate.getMonth() === currentMonth && targetDate.getFullYear() === currentYear;
+      }
+
+      if (period === "Bulan Lalu") {
+        return targetDate.getMonth() === lastMonth && targetDate.getFullYear() === lastMonthYear;
+      }
+
+      if (period === "Tahun Ini") {
+        return targetDate.getFullYear() === currentYear;
+      }
+
+      return true;
+    }
+
+    function getDaysLate(dueDate) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const due = new Date(dueDate);
+      due.setHours(0, 0, 0, 0);
+
+      const diff = today - due;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function renderStatistics(invoices) {
+      const totalCount = invoices.length;
+      const paidCount = invoices.filter((item) => item.status === "Paid").length;
+      const pendingCount = invoices.filter((item) => item.status === "Pending").length;
+      const overdueCount = invoices.filter((item) => item.status === "Overdue").length;
+
+      const totalNominal = invoices.reduce((sum, item) => sum + Number(item.nominal), 0);
+      const paidNominal = invoices
+        .filter((item) => item.status === "Paid")
+        .reduce((sum, item) => sum + Number(item.nominal), 0);
+      const unpaidNominal = invoices
+        .filter((item) => item.status !== "Paid")
+        .reduce((sum, item) => sum + Number(item.nominal), 0);
+
+      document.getElementById("totalInvoiceCount").textContent = totalCount;
+      document.getElementById("paidInvoiceCount").textContent = paidCount;
+      document.getElementById("pendingInvoiceCount").textContent = pendingCount;
+      document.getElementById("overdueInvoiceCount").textContent = overdueCount;
+
+      document.getElementById("summaryTotalInvoice").textContent = formatCurrency(totalNominal);
+      document.getElementById("summaryPaidInvoice").textContent = formatCurrency(paidNominal);
+      document.getElementById("summaryUnpaidInvoice").textContent = formatCurrency(unpaidNominal);
+
+      document.getElementById("sidebarOutstandingAmount").textContent = formatCurrency(unpaidNominal);
+      document.getElementById("sidebarOutstandingCount").textContent = `${pendingCount + overdueCount} invoice belum lunas`;
+    }
+
+    function renderInvoiceTable(invoices) {
+      const invoiceTableBody = document.getElementById("invoiceTableBody");
+      invoiceTableBody.innerHTML = "";
+
+      if (invoices.length === 0) {
+        invoiceTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-sm text-slate-500">
+              Data invoice tidak ditemukan.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      invoices.forEach((invoice) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="py-4">
+            <div class="font-semibold text-slate-900">${invoice.nomor}</div>
+            <div class="text-sm text-slate-500">${invoice.project}</div>
+          </td>
+          <td class="py-4 text-sm text-slate-700">${invoice.client}</td>
+          <td class="py-4 text-sm text-slate-700">${formatDate(invoice.tanggal)}</td>
+          <td class="py-4 text-sm text-slate-700">${formatDate(invoice.jatuhTempo)}</td>
+          <td class="py-4 font-semibold text-slate-900">${formatCurrency(invoice.nominal)}</td>
+          <td class="py-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(invoice.status)}">
+              ${invoice.status}
+            </span>
+          </td>
+        `;
+        invoiceTableBody.appendChild(row);
+      });
+    }
+
+    function renderOverdueList(invoices) {
+      const overdueList = document.getElementById("overdueList");
+      overdueList.innerHTML = "";
+
+      const urgentInvoices = invoices
+        .filter((item) => item.status === "Overdue" || item.status === "Pending")
+        .sort((a, b) => new Date(a.jatuhTempo) - new Date(b.jatuhTempo))
+        .slice(0, 3);
+
+      if (urgentInvoices.length === 0) {
+        overdueList.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-sm text-slate-500">Tidak ada invoice yang perlu di-follow up.</p>
+          </div>
+        `;
+        return;
+      }
+
+      urgentInvoices.forEach((invoice) => {
+        const daysLate = getDaysLate(invoice.jatuhTempo);
+        let noteText = "";
+
+        if (invoice.status === "Overdue") {
+          noteText = `Terlambat ${daysLate} hari • ${formatCurrency(invoice.nominal)}`;
+        } else {
+          const diff = getDaysLate(invoice.jatuhTempo);
+          if (diff === -1) {
+            noteText = `Jatuh tempo besok • ${formatCurrency(invoice.nominal)}`;
+          } else if (diff < 0) {
+            noteText = `Jatuh tempo ${Math.abs(diff)} hari lagi • ${formatCurrency(invoice.nominal)}`;
+          } else {
+            noteText = `Jatuh tempo hari ini • ${formatCurrency(invoice.nominal)}`;
+          }
+        }
+
+        const item = document.createElement("div");
+        item.className = "flex gap-3";
+        item.innerHTML = `
+          <div class="mt-1 h-3 w-3 rounded-full ${invoice.status === "Overdue" ? "bg-rose-500" : "bg-amber-500"}"></div>
+          <div>
+            <p class="text-sm font-semibold text-slate-900">${invoice.nomor} • ${invoice.client}</p>
+            <p class="text-sm text-slate-500">${noteText}</p>
+          </div>
+        `;
+        overdueList.appendChild(item);
+      });
+    }
+
+    function filterInvoices() {
+      const allInvoices = getStoredInvoices();
+      const searchValue = document.getElementById("searchInvoice").value.trim().toLowerCase();
+      const statusValue = document.getElementById("statusFilter").value;
+      const periodValue = document.getElementById("periodFilter").value;
+
+      const filteredInvoices = allInvoices.filter((invoice) => {
+        const matchSearch =
+          invoice.nomor.toLowerCase().includes(searchValue) ||
+          invoice.client.toLowerCase().includes(searchValue) ||
+          invoice.project.toLowerCase().includes(searchValue);
+
+        const matchStatus =
+          statusValue === "Semua Status" || invoice.status === statusValue;
+
+        const matchPeriod = isInPeriod(invoice.tanggal, periodValue);
+
+        return matchSearch && matchStatus && matchPeriod;
+      });
+
+      renderStatistics(filteredInvoices);
+      renderInvoiceTable(filteredInvoices);
+      renderOverdueList(filteredInvoices);
+    }
+
+    function exportInvoices() {
+      const invoices = getStoredInvoices();
+
+      if (!invoices.length) {
+        alert("Belum ada data invoice untuk diexport.");
+        return;
+      }
+
+      const header = ["Nomor Invoice", "Project", "Client", "Tanggal", "Jatuh Tempo", "Nominal", "Status"];
+      const rows = invoices.map((invoice) => [
+        `"${invoice.nomor}"`,
+        `"${invoice.project}"`,
+        `"${invoice.client}"`,
+        `"${formatDate(invoice.tanggal)}"`,
+        `"${formatDate(invoice.jatuhTempo)}"`,
+        `"${formatCurrency(invoice.nominal)}"`,
+        `"${invoice.status}"`
+      ].join(","));
+
+      const csvContent = [header.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "invoices-nexonus.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    async function sendReminders() {
+      const invoices = getStoredInvoices().filter(
+        (item) => item.status === "Pending" || item.status === "Overdue"
+      );
+
+      if (!invoices.length) {
+        alert("Tidak ada invoice pending atau overdue untuk diingatkan.");
+        return;
+      }
+
+      const reminderText = invoices.map((invoice) => {
+        return `Reminder ${invoice.nomor} | ${invoice.client} | ${formatCurrency(invoice.nominal)} | Jatuh tempo: ${formatDate(invoice.jatuhTempo)} | Status: ${invoice.status}`;
+      }).join("\n");
+
+      try {
+        await navigator.clipboard.writeText(reminderText);
+        alert("Reminder invoice berhasil disalin ke clipboard.");
+      } catch (error) {
+        alert("Reminder invoice:\n\n" + reminderText);
+      }
+    }
+
+    function exportPdfView() {
+      const invoices = getStoredInvoices();
+      const win = window.open("", "_blank");
+
+      if (!win) {
+        alert("Popup diblokir browser. Izinkan popup untuk export PDF.");
+        return;
+      }
+
+      const rows = invoices.map((invoice) => `
+        <tr>
+          <td>${invoice.nomor}</td>
+          <td>${invoice.project}</td>
+          <td>${invoice.client}</td>
+          <td>${formatDate(invoice.tanggal)}</td>
+          <td>${formatDate(invoice.jatuhTempo)}</td>
+          <td>${formatCurrency(invoice.nominal)}</td>
+          <td>${invoice.status}</td>
+        </tr>
+      `).join("");
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Export PDF Invoices</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #111827; }
+            h1 { margin-bottom: 8px; }
+            p { margin-top: 0; color: #6b7280; }
+            table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+            th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; font-size: 12px; }
+            th { background: #f3f4f6; }
+          </style>
+        </head>
+        <body>
+          <h1>Daftar Invoice NEXONUS</h1>
+          <p>Gunakan fitur Print lalu pilih Save as PDF.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Nomor Invoice</th>
+                <th>Project</th>
+                <th>Client</th>
+                <th>Tanggal</th>
+                <th>Jatuh Tempo</th>
+                <th>Nominal</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </body>
+        </html>
+      `);
+
+      win.document.close();
+      win.focus();
+      win.print();
+    }
+
+    document.getElementById("searchInvoice").addEventListener("input", filterInvoices);
+    document.getElementById("statusFilter").addEventListener("change", filterInvoices);
+    document.getElementById("periodFilter").addEventListener("change", filterInvoices);
+    document.getElementById("applyFilterButton").addEventListener("click", filterInvoices);
+    document.getElementById("exportButton").addEventListener("click", exportInvoices);
+    document.getElementById("reminderButton").addEventListener("click", sendReminders);
+    document.getElementById("pdfButton").addEventListener("click", exportPdfView);
+
+    filterInvoices();
+  </script>
+  <script src="./auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
 </body>
 </html>
